@@ -3,8 +3,9 @@ import is.textdoc.builder.TextDocumentBuilder;
 import is.textdoc.html.HTMLTextBuilder;
 import is.textdoc.json.JsonTextBuilder;
 import is.textdoc.latex.LaTeXTextBuilder;
-import is.textdoc.parser.TextDocumetParser;
-import is.textdoc.NativeTextVisitor;
+import is.textdoc.parser.TextDocumentParser;
+import is.textdoc.txt.PlainTextBuilder;
+import is.textdoc.visitor.NativeTextVisitor;
 import is.textdoc.txt.PlainTextVisitor;
 import is.textdoc.visitor.DirectorVisitor;
 import is.textdoc.visitor.RemoveSubSectionVisitor;
@@ -27,7 +28,7 @@ public class Test {
 			System.err.println(args[0] + " not found!");
 			System.exit(1);
 		}
-		TextDocumetParser tp = new TextDocumetParser(builder, new File(args[0]).toURI().toURL().toString());
+		TextDocumentParser tp = new TextDocumentParser(builder, new File(args[0]).toURI().toURL().toString());
 		tp.build();
 		TextDocument doc = builder.getDocument();
 		PrintWriter pw = new PrintWriter(System.out);
@@ -37,7 +38,7 @@ public class Test {
 		if (args.length > 1) {
 			switch (args[1]) {
 				case "native" -> visitor = new NativeTextVisitor(pw);
-				case "txt" -> visitor = new PlainTextVisitor(pw);
+				case "txt" -> visitor = new DirectorVisitor(new PlainTextBuilder(pw));//new PlainTextVisitor(pw);
 				case "html" ->
 						// visitor = new HtmlTextVisitor(pw);
 						visitor = new DirectorVisitor(new HTMLTextBuilder(pw));

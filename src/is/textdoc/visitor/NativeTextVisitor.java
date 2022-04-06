@@ -1,5 +1,6 @@
-package is.textdoc;
+package is.textdoc.visitor;
 
+import is.textdoc.*;
 import is.textdoc.visitor.TextDocumentVisitor;
 
 import java.io.PrintStream;
@@ -7,7 +8,7 @@ import java.io.PrintWriter;
 
 public class NativeTextVisitor implements TextDocumentVisitor {
 
-	private PrintWriter pw;
+	private final PrintWriter pw;
 
 	public NativeTextVisitor(PrintWriter pw) {
 		this.pw = pw;

@@ -2,7 +2,7 @@ package is.textdoc;
 
 import is.textdoc.visitor.TextDocumentVisitor;
 
-public class Paragraph extends AbstractDocumentElement {
+public final class Paragraph extends AbstractDocumentElement {
 	private String text;
 
 	public Paragraph() {

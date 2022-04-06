@@ -6,7 +6,7 @@ import is.textdoc.builder.DocumentBuilder;
 
 public class LaTeXTextBuilder implements DocumentBuilder {
 
-	private PrintWriter pw;
+	private final PrintWriter pw;
 
 	public LaTeXTextBuilder(PrintWriter pw) {
 		this.pw = pw;
@@ -31,6 +31,7 @@ public class LaTeXTextBuilder implements DocumentBuilder {
 		pw.println("\\end{document}");
 
 		pw.flush();
+		pw.close();
 	}
 
 	@Override
@@ -56,7 +57,6 @@ public class LaTeXTextBuilder implements DocumentBuilder {
 
 	@Override
 	public void closeSubsection() {
-		// TODO Auto-generated method stub
 
 	}
 

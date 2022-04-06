@@ -2,7 +2,7 @@ package is.textdoc;
 
 import is.textdoc.visitor.TextDocumentVisitor;
 
-public class SubSection extends AbstractCompositeDocumentElement {
+public final class SubSection extends AbstractCompositeDocumentElement {
 	private String title;
 
 	public SubSection(String title) {

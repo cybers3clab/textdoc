@@ -8,7 +8,7 @@ import java.util.StringTokenizer;
 
 import is.textdoc.builder.DocumentBuilder;
 
-public class TextDocumetParser {
+public class TextDocumentParser {
 
 	private String urlstring;
 
@@ -17,11 +17,11 @@ public class TextDocumetParser {
 	private StringTokenizer st;
 	private int lineNr = 0;
 
-	private DocumentBuilder builder;
+	private final DocumentBuilder builder;
 
 	private String token;
 
-	public TextDocumetParser(DocumentBuilder builder, String urlstring) {
+	public TextDocumentParser(DocumentBuilder builder, String urlstring) {
 		this.builder = builder;
 		this.urlstring = urlstring;
 	}
@@ -84,7 +84,7 @@ public class TextDocumetParser {
 		String tit = readText();
 		builder.openDocument(tit);
 
-		/* token = nextToken(); */
+
 		if (token == null)
 			throw new TextParseException("Atteso token");
 		while (!token.equals("</Document>")) {

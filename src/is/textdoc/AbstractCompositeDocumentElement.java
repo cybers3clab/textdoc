@@ -7,7 +7,7 @@ import java.util.NoSuchElementException;
 public abstract class AbstractCompositeDocumentElement extends
 		AbstractDocumentElement implements CompositeDocumentElement {
 
-	private ArrayList<DocumentElement> elements = new ArrayList<>();
+	private final  ArrayList<DocumentElement> elements = new ArrayList<>();
 
 	@Override
 	public DocumentElement getChild(int i) {
@@ -39,10 +39,10 @@ public abstract class AbstractCompositeDocumentElement extends
 	
 	@Override
 	public Iterator<DocumentElement> iterator() {
-		return new InnerIteartor();
+		return new InnerIterator();
 	}
 
-	private class InnerIteartor implements Iterator<DocumentElement> {
+	private class InnerIterator implements Iterator<DocumentElement> {
 		Iterator<DocumentElement> it = elements.iterator();
 		private AbstractDocumentElement last = null;
 
@@ -50,7 +50,7 @@ public abstract class AbstractCompositeDocumentElement extends
 		public void remove() {
 			if (last == null)
 				throw new NoSuchElementException();
-			// throw new UnsupportedOperationException();
+
 			it.remove();
 			last.setParent(null);
 			last = null;

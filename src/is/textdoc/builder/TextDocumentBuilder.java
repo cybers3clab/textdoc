@@ -17,6 +17,7 @@ public class TextDocumentBuilder implements DocumentBuilder {
 		if (!ready)
 			throw new IllegalStateException();
 		ready = false;
+		curr=null;
 		return doc;
 
 	}

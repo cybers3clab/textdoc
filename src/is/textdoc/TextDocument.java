@@ -2,7 +2,7 @@ package is.textdoc;
 
 import is.textdoc.visitor.TextDocumentVisitor;
 
-public class TextDocument extends AbstractCompositeDocumentElement {
+public final class TextDocument extends AbstractCompositeDocumentElement {
 	private String title;
 	
 	@Override
