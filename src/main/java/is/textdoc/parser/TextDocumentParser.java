@@ -3,6 +3,8 @@ package is.textdoc.parser;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.StringTokenizer;
 
@@ -10,7 +12,7 @@ import is.textdoc.builder.DocumentBuilder;
 
 public class TextDocumentParser {
 
-	private String urlstring;
+	private final String urlstring;
 
 	private BufferedReader br;
 
@@ -55,9 +57,9 @@ public class TextDocumentParser {
 
 			st = new StringTokenizer(line);
 		}
-		String t = st.nextToken();
 
-		return t;
+
+		return st.nextToken();
 
 	}
 
@@ -65,12 +67,14 @@ public class TextDocumentParser {
 
 		URL url;
 		try {
-			url = new URL(urlstring);
+			url =   new URI(urlstring).toURL();
 			br = new BufferedReader(new InputStreamReader(url.openStream()));
 		} catch (IOException e) {
 			e.printStackTrace();
 			throw new TextParseException("Errore di lettura");
 
+		} catch (URISyntaxException e) {
+			throw new RuntimeException(e);
 		}
 		readDocument();
 	}
@@ -78,7 +82,7 @@ public class TextDocumentParser {
 	private void readDocument() throws TextParseException {
 		token = nextToken();
 		if (!token.equals("<Document>"))
-			new TextParseException("line " + lineNr
+			throw new TextParseException("line " + lineNr
 					+ " Atteso: <Document> trovato:" + token);
 
 		String tit = readText();
@@ -90,7 +94,7 @@ public class TextDocumentParser {
 		while (!token.equals("</Document>")) {
 
 			if (!token.equals("<Section>"))
-				new TextParseException("line " + lineNr
+				throw new TextParseException("line " + lineNr
 						+ " Atteso: <Section> trovato:" + token);
 			readSection();
 			token = nextToken();
@@ -127,11 +131,12 @@ public class TextDocumentParser {
 			throw new TextParseException("line " + lineNr + " Atteso token");
 		while (token.charAt(0) != '<') {
 
-			if (token == null)
-				throw new TextParseException("line " + lineNr + " Atteso token");
+
 			par.append(" ").append(token);
 			//par += " " + token;
 			token = nextToken();
+			if (token == null)
+				throw new TextParseException("line " + lineNr + " Atteso token");
 		}
 		return par.toString();
 	}
@@ -139,13 +144,15 @@ public class TextDocumentParser {
 	private void readParagraph() throws TextParseException {
 		StringBuilder par = new StringBuilder();
 		token = nextToken();
-
+		if (token == null)
+			throw new TextParseException("line " + lineNr + " Atteso token");
 		while (!token.equals("</Paragraph>")) {
 
-			if (token == null)
-				throw new TextParseException("line " + lineNr + " Atteso token");
+
 			par.append(" ").append(token);
 			token = nextToken();
+			if (token == null)
+				throw new TextParseException("line " + lineNr + " Atteso token");
 		}
 
 		builder.addParagraph(par.toString());

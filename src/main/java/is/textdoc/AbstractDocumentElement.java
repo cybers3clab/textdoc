@@ -13,6 +13,5 @@ public abstract class AbstractDocumentElement implements DocumentElement {
 		this.parent = parent;
 	}
 
-	
 
 }
