@@ -124,6 +124,8 @@ public class TextDocumentParser {
 						+ " Atteso: <SubSection> o <Paragraph> trovato:"
 						+ token);
 			token = nextToken();
+			if (token == null)
+				throw new TextParseException("Atteso token");
 		}
 		builder.closeSection();
 	}
@@ -176,6 +178,8 @@ public class TextDocumentParser {
 				throw new TextParseException("line " + lineNr
 						+ " Atteso: <Paragraph> trovato:" + token);
 			token = nextToken();
+			if (token == null)
+				throw new TextParseException("Atteso token");
 		}
 		builder.closeSubsection();
 	}
