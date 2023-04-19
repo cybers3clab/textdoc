@@ -34,14 +34,5 @@ public final class TextDocument extends AbstractCompositeDocumentElement {
 
 	
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see is.textdoc.AbstractDocumentElement#setParent(is.textdoc.
-	 * CompositeDocumentElement)
-	 */
-	@Override
-	protected void setParent(CompositeDocumentElement parent) {
-		throw new UnsupportedOperationException();
-	}
+
 }

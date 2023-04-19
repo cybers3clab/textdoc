@@ -53,7 +53,7 @@ public class TextDocumentParser {
 			}
 
 			if (line == null)
-				return line;
+				return null;
 
 			st = new StringTokenizer(line);
 		}
@@ -81,6 +81,8 @@ public class TextDocumentParser {
 
 	private void readDocument() throws TextParseException {
 		token = nextToken();
+		if (token == null)
+			throw new TextParseException("Atteso token");
 		if (!token.equals("<Document>"))
 			throw new TextParseException("line " + lineNr
 					+ " Atteso: <Document> trovato:" + token);
@@ -98,6 +100,8 @@ public class TextDocumentParser {
 						+ " Atteso: <Section> trovato:" + token);
 			readSection();
 			token = nextToken();
+			if (token == null)
+				throw new TextParseException("Atteso token");
 		}
 		builder.closeDocument();
 	}

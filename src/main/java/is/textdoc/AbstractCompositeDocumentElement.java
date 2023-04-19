@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-public abstract class AbstractCompositeDocumentElement extends
-		AbstractDocumentElement implements CompositeDocumentElement {
+public abstract class AbstractCompositeDocumentElement implements CompositeDocumentElement {
 
 	private final  ArrayList<DocumentElement> elements = new ArrayList<>();
 
@@ -17,14 +16,12 @@ public abstract class AbstractCompositeDocumentElement extends
 	@Override
 	public void addChild(DocumentElement el) {
 		elements.add(el);
-		((AbstractDocumentElement) el).setParent(this);
 	}
 	
 	@Override
 	public void removeChild(int i) {
-		AbstractDocumentElement el = (AbstractDocumentElement) elements
+		 elements
 				.remove(i);
-		el.setParent(null);
 
 	}
 	@Override
@@ -44,7 +41,7 @@ public abstract class AbstractCompositeDocumentElement extends
 
 	private class InnerIterator implements Iterator<DocumentElement> {
 		Iterator<DocumentElement> it = elements.iterator();
-		private AbstractDocumentElement last = null;
+		private DocumentElement last = null;
 
 		@Override
 		public void remove() {
@@ -52,7 +49,6 @@ public abstract class AbstractCompositeDocumentElement extends
 				throw new NoSuchElementException();
 
 			it.remove();
-			last.setParent(null);
 			last = null;
 		}
 
@@ -64,7 +60,7 @@ public abstract class AbstractCompositeDocumentElement extends
 
 		@Override
 		public DocumentElement next() {
-			last = (AbstractDocumentElement) it.next();
+			last = it.next();
 			return last;
 		}
 

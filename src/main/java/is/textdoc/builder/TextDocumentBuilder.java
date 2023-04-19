@@ -6,9 +6,13 @@ import is.textdoc.Section;
 import is.textdoc.SubSection;
 import is.textdoc.TextDocument;
 
-public class TextDocumentBuilder implements DocumentBuilder {
-	private CompositeDocumentElement curr;
+import java.util.Deque;
+import java.util.LinkedList;
 
+public class TextDocumentBuilder implements DocumentBuilder {
+	//private CompositeDocumentElement curr;
+
+	private final Deque<CompositeDocumentElement> stack=new LinkedList<>();
 	private TextDocument doc;
 
 	private boolean ready = false;
@@ -17,7 +21,6 @@ public class TextDocumentBuilder implements DocumentBuilder {
 		if (!ready)
 			throw new IllegalStateException();
 		ready = false;
-		curr=null;
 		return doc;
 
 	}
@@ -30,7 +33,7 @@ public class TextDocumentBuilder implements DocumentBuilder {
 		ready = false;
 		TextDocument document = new TextDocument();
 		document.setTitle(title);
-		curr = document;
+		stack.push(document);
 	}
 
 	/* (non-Javadoc)
@@ -39,7 +42,7 @@ public class TextDocumentBuilder implements DocumentBuilder {
 	@Override
 	public void closeDocument() {
 		ready = true;
-		doc = (TextDocument) curr;
+		doc=(TextDocument) stack.pop();
 	}
 
 	/* (non-Javadoc)
@@ -49,8 +52,9 @@ public class TextDocumentBuilder implements DocumentBuilder {
 	public void openSection(String title) {
 
 		Section section = new Section(title);
-		curr.addChild(section);
-		curr = section;
+		stack.peek().addChild(section);
+		stack.push(section);
+
 	}
 
 	/* (non-Javadoc)
@@ -59,7 +63,8 @@ public class TextDocumentBuilder implements DocumentBuilder {
 	@Override
 	public void addParagraph(String text) {
 		Paragraph p = new Paragraph(text);
-		curr.addChild(p);
+		stack.peek().addChild(p);
+
 
 	}
 
@@ -68,8 +73,7 @@ public class TextDocumentBuilder implements DocumentBuilder {
 	 */
 	@Override
 	public void closeSection() {
-
-		curr = curr.getParent();
+        stack.pop();
 	}
 
 	/* (non-Javadoc)
@@ -79,8 +83,9 @@ public class TextDocumentBuilder implements DocumentBuilder {
 	public void openSubsection(String title) {
 
 		SubSection subsection = new SubSection(title);
-		curr.addChild(subsection);
-		curr = subsection;
+		stack.peek().addChild(subsection);
+		stack.push(subsection);
+
 	}
 
 	/* (non-Javadoc)
@@ -88,7 +93,6 @@ public class TextDocumentBuilder implements DocumentBuilder {
 	 */
 	@Override
 	public void closeSubsection() {
-
-		curr = curr.getParent();
+        stack.pop();
 	}
 }

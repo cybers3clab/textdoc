@@ -2,7 +2,7 @@ package is.textdoc;
 
 import is.textdoc.visitor.TextDocumentVisitor;
 
-public final class Paragraph extends AbstractDocumentElement {
+public final class Paragraph implements DocumentElement {
 	private String text;
 
 	public Paragraph() {
@@ -19,12 +19,7 @@ public final class Paragraph extends AbstractDocumentElement {
 		return text;
 	}
 
-	@Override
-	protected void setParent(CompositeDocumentElement p) {
-		if (p != null && !(p instanceof Section || p instanceof SubSection))
-			throw new IllegalArgumentException();
-		super.setParent(p);
-	}
+
 
 	public void setText(String string) {
 		text = string;
