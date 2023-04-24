@@ -10,7 +10,6 @@ import java.util.Deque;
 import java.util.LinkedList;
 
 public class TextDocumentBuilder implements DocumentBuilder {
-	//private CompositeDocumentElement curr;
 
 	private final Deque<CompositeDocumentElement> stack=new LinkedList<>();
 	private TextDocument doc;

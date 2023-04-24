@@ -9,7 +9,6 @@ public interface DocumentElement {
 		return null;
 	}
 
-//	default CompositeDocumentElement getParent(){return null;}
 
 	void accept(TextDocumentVisitor visitor);
 }

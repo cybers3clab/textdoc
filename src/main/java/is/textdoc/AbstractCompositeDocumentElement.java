@@ -29,11 +29,7 @@ public abstract class AbstractCompositeDocumentElement implements CompositeDocum
 		return elements.size();
 	}
 
-	@Override 
-	public final CompositeDocumentElement asComposite() {
-		return this;
-	}
-	
+
 	@Override
 	public Iterator<DocumentElement> iterator() {
 		return new InnerIterator();
