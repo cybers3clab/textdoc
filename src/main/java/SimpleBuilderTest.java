@@ -18,11 +18,11 @@ public class SimpleBuilderTest {
 		}
 		PrintWriter pw = new PrintWriter(System.out);
 		//DocumentBuilder builder = new LaTeXTextBuilder(pw);
-		//DocumentBuilder builder = new HTMLTextBuilder(pw);
+		DocumentBuilder builder = new HTMLTextBuilder(pw);
 
 		//DocumentBuilder builder = new JsonTextBuilder(pw);
 		//DocumentBuilder builder = new PlainTextBuilder(pw);
-		DocumentBuilder builder = new NativeBuilder(pw);
+		//DocumentBuilder builder = new NativeBuilder(pw);
 
 		TextDocumentParser tp = new TextDocumentParser(builder, new File(args[0]).toURI().toURL().toString());
 		tp.build();
