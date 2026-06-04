@@ -12,7 +12,7 @@ import java.io.PrintWriter;
 
 public class HtmlTextVisitor implements TextDocumentVisitor {
 
-	private PrintWriter pw;
+	private final PrintWriter pw;
 
 	public HtmlTextVisitor(PrintWriter pw) {
 		this.pw = pw;
@@ -23,7 +23,7 @@ public class HtmlTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(TextDocument d) {
+	public void visitTextDocument(TextDocument d) {
 		pw.println("<html><body>");
 		pw.println("<h1>" + d.getTitle() + "</h1>");
 		for (DocumentElement de : d)
@@ -34,7 +34,7 @@ public class HtmlTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Section s) {
+	public void visitSection(Section s) {
 
 		pw.println("<h2>" + s.getTitle() + "</h2>");
 		for (DocumentElement de : s)
@@ -43,7 +43,7 @@ public class HtmlTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(SubSection sub) {
+	public void visitSubSection(SubSection sub) {
 		pw.println("<h3>" + sub.getTitle() + "</h3>");
 		for (DocumentElement de : sub)
 			de.accept(this);
@@ -51,7 +51,7 @@ public class HtmlTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Paragraph p) {
+	public void visitParagraph(Paragraph p) {
 		pw.println(p.getText() + "<br/>");
 
 	}

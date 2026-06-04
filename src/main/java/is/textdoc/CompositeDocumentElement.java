@@ -1,7 +1,7 @@
 package is.textdoc;
 
-public interface CompositeDocumentElement extends DocumentElement,
-		Iterable<DocumentElement> {
+public non-sealed interface CompositeDocumentElement extends DocumentElement,
+		Iterable<DocumentElement>  {
 	
 	DocumentElement getChild(int i);
 

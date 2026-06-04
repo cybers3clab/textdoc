@@ -10,10 +10,10 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 public class RemoveSubSectionVisitor implements TextDocumentVisitor {
-	private LinkedList<DocumentElement> list = new LinkedList<>();
+	private final LinkedList<DocumentElement> list = new LinkedList<>();
 
 	@Override
-	public void visit(TextDocument d) {
+	public void visitTextDocument(TextDocument d) {
 
 		for (DocumentElement de : d) {
 			de.accept(this);
@@ -21,7 +21,7 @@ public class RemoveSubSectionVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Section s) {
+	public void visitSection(Section s) {
 		assert list.isEmpty();
 		// svuota la sezione corrente
 		Iterator<DocumentElement> it = s.iterator();
@@ -41,15 +41,15 @@ public class RemoveSubSectionVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(SubSection sub) {
-		list.add(new Paragraph("--"+sub.getText()+" --\n"));
+	public void visitSubSection(SubSection sub) {
+		list.add(new Paragraph("--"+sub.getText()+" --"));
 		for (DocumentElement de : sub) {
 			de.accept(this);
 		}
 	}
 
 	@Override
-	public void visit(Paragraph p) {
+	public void visitParagraph(Paragraph p) {
 		list.add(p);
 	}
 

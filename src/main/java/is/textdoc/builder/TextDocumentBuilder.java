@@ -82,7 +82,8 @@ public class TextDocumentBuilder implements DocumentBuilder {
 	public void openSubsection(String title) {
 
 		SubSection subsection = new SubSection(title);
-		stack.peek().addChild(subsection);
+        assert stack.peek() != null;
+        stack.peek().addChild(subsection);
 		stack.push(subsection);
 
 	}

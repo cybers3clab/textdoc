@@ -2,8 +2,8 @@ package is.textdoc.json;
 
 import java.io.PrintWriter;
 
-import javax.json.Json;
-import javax.json.stream.JsonGenerator;
+import jakarta.json.Json;
+import jakarta.json.stream.JsonGenerator;
 
 import is.textdoc.builder.DocumentBuilder;
 

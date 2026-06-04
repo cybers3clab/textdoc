@@ -2,6 +2,8 @@ package is.textdoc;
 
 import is.textdoc.visitor.TextDocumentVisitor;
 
+import java.util.Objects;
+
 public final class SubSection extends AbstractCompositeDocumentElement {
 	private String title;
 
@@ -20,9 +22,12 @@ public final class SubSection extends AbstractCompositeDocumentElement {
 
 	@Override
 	public void addChild(DocumentElement el) {
-		if (!(el instanceof Paragraph))
-			throw new IllegalArgumentException();
-		super.addChild(el);
+        if (Objects.requireNonNull(el) instanceof Paragraph p) {
+            super.addChild(p);
+        } else {
+            throw new IllegalArgumentException();
+        }
+
 	}
 
 	public String getTitle() {
@@ -33,9 +38,9 @@ public final class SubSection extends AbstractCompositeDocumentElement {
 		title = string;
 	}
 
-	@Override
+	//@Override
 	public void accept(TextDocumentVisitor visitor) {
-		visitor.visit(this);
+		visitor.visitSubSection(this);
 	}
 	
 	

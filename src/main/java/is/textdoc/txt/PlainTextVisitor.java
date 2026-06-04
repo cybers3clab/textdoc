@@ -23,7 +23,7 @@ public class PlainTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(TextDocument doc) {
+	public void visitTextDocument(TextDocument doc) {
 		pw.println("Title: " + doc.getTitle());
 		for (DocumentElement de : doc)
 			de.accept(this);
@@ -31,7 +31,7 @@ public class PlainTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Section sec) {
+	public void visitSection(Section sec) {
 		pw.println("Section: " + sec.getTitle());
 		for (DocumentElement de : sec)
 			de.accept(this);
@@ -39,7 +39,7 @@ public class PlainTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(SubSection sub) {
+	public void visitSubSection(SubSection sub) {
 		pw.println("Subsection: " + sub.getTitle());
 		for (DocumentElement de : sub)
 			de.accept(this);
@@ -47,7 +47,7 @@ public class PlainTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Paragraph p) {
+	public void visitParagraph(Paragraph p) {
 		pw.println(p.getText());
 
 	}

@@ -2,7 +2,7 @@ package is.textdoc;
 
 import is.textdoc.visitor.TextDocumentVisitor;
 
-public interface DocumentElement {
+public sealed interface DocumentElement permits CompositeDocumentElement, Paragraph {
 	String getText();
 
 	default CompositeDocumentElement asComposite() {

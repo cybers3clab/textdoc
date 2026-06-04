@@ -25,9 +25,9 @@ public final class Paragraph implements DocumentElement {
 		text = string;
 	}
 
-	@Override
+	//@Override
 	public void accept(TextDocumentVisitor visitor) {
-		visitor.visit(this);
+		visitor.visitParagraph(this);
 	}
 
 }

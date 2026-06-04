@@ -19,7 +19,7 @@ public class NativeTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(TextDocument d) {
+	public void visitTextDocument(TextDocument d) {
 		pw.println("<Document>");
 		pw.println(d.getTitle());
 		for (DocumentElement de : d)
@@ -30,7 +30,7 @@ public class NativeTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Section s) {
+	public void visitSection(Section s) {
 
 		pw.println("<Section>");
 		pw.println(s.getTitle());
@@ -40,7 +40,7 @@ public class NativeTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(SubSection sub) {
+	public void visitSubSection(SubSection sub) {
 		pw.println("<SubSection>");
 		pw.println(sub.getTitle());
 		for (DocumentElement de : sub)
@@ -49,7 +49,7 @@ public class NativeTextVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Paragraph p) {
+	public void visitParagraph(Paragraph p) {
 		pw.println("<Paragraph>");
 		pw.println(p.getText());
 		pw.println("</Paragraph>");

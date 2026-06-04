@@ -1,4 +1,5 @@
 import is.textdoc.TextDocument;
+import is.textdoc.builder.NativeBuilder;
 import is.textdoc.builder.TextDocumentBuilder;
 import is.textdoc.html.HTMLTextBuilder;
 import is.textdoc.json.JsonTextBuilder;
@@ -37,7 +38,7 @@ public class Test {
 
 		if (args.length > 1) {
 			switch (args[1]) {
-				case "native" -> visitor = new NativeTextVisitor(pw);
+				case "native" -> visitor = new DirectorVisitor(new NativeBuilder(pw));
 				case "txt" -> visitor = new DirectorVisitor(new PlainTextBuilder(pw));//new PlainTextVisitor(pw);
 				case "html" ->
 						// visitor = new HtmlTextVisitor(pw);

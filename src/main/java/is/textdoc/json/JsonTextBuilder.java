@@ -3,9 +3,9 @@ package is.textdoc.json;
 import java.io.PrintWriter;
 import java.util.Map;
 
-import javax.json.Json;
-import javax.json.stream.JsonGenerator;
-import javax.json.stream.JsonGeneratorFactory;
+import jakarta.json.Json;
+import jakarta.json.stream.JsonGenerator;
+import jakarta.json.stream.JsonGeneratorFactory;
 
 import is.textdoc.builder.DocumentBuilder;
 

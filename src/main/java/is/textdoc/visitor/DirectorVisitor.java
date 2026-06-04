@@ -9,14 +9,14 @@ import is.textdoc.builder.DocumentBuilder;
 
 public class DirectorVisitor implements TextDocumentVisitor {
 
-	private DocumentBuilder builder;
+	private final DocumentBuilder builder;
 
 	public DirectorVisitor(DocumentBuilder builder) {
 		this.builder = builder;
 	}
 
 	@Override
-	public void visit(TextDocument d) {
+	public void visitTextDocument(TextDocument d) {
 		builder.openDocument(d.getTitle());
 		for (DocumentElement de : d)
 			de.accept(this);
@@ -25,7 +25,7 @@ public class DirectorVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Section sec) {
+	public void visitSection(Section sec) {
 		builder.openSection(sec.getTitle());
 		for (DocumentElement de : sec)
 			de.accept(this);
@@ -33,7 +33,7 @@ public class DirectorVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(SubSection sub) {
+	public void visitSubSection(SubSection sub) {
 
 		builder.openSubsection(sub.getTitle());
 		for (DocumentElement de : sub)
@@ -43,7 +43,7 @@ public class DirectorVisitor implements TextDocumentVisitor {
 	}
 
 	@Override
-	public void visit(Paragraph p) {
+	public void visitParagraph(Paragraph p) {
 		builder.addParagraph(p.getText());
 
 	}

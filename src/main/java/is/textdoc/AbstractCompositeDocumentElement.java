@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-public abstract class AbstractCompositeDocumentElement implements CompositeDocumentElement {
+public sealed abstract class AbstractCompositeDocumentElement
+		implements CompositeDocumentElement permits Section, SubSection, TextDocument {
 
 	private final  ArrayList<DocumentElement> elements = new ArrayList<>();
 
